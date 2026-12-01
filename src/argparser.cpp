@@ -180,6 +180,12 @@ ap_entry::ap_entry(
  * @{
  */
 
+void ap_instance::add_token(const std::vector<std::string> &tokens)
+{
+    for (auto &token : tokens)
+        args.emplace_back(ap_arg_token(token, token, ap_arg_style::simple));
+}
+
 void ap_instance::add_entry(const ap_entry &entry, std::size_t index)
 {
     if (index == SIZE_MAX)

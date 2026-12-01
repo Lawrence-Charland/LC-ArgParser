@@ -191,6 +191,7 @@ class ap_instance
 
   public:
     ap_instance(const std::vector<ap_entry> &_entries);
+    void add_token(const std::vector<std::string> &tokens);
     void add_entry(const ap_entry &entry, std::size_t index = SIZE_MAX);
     void delete_entry(std::size_t index, bool clear_storage = false);
     void update_entry(const ap_entry &entry);
