@@ -364,6 +364,7 @@ to the same entry, and `repetition` is always `content.size()`. Even
 | `update_entry(entry)`                         | replace an entry, matched by name                |
 | `evaluate_entry(entry)`                       | evaluate one entry directly                      |
 | `pre_parse(argc, argv)` / `pre_parse(tokens)` | split and mark the arguments                     |
+| `add_token(tokens)`                           | append strings to the pool as `simple` tokens    |
 | `reparse()`                                   | re-examine `simple` tokens against the entries   |
 | `evaluate(group)` / `evaluate()`              | evaluate one group / all active entries          |
 | `reset_results()`                             | clear `content`, `repetition`, `general_result`  |
@@ -372,6 +373,7 @@ to the same entry, and `repetition` is always `content.size()`. Even
 | `entry(name)` / `entry(index)`                | access an entry                                  |
 | `get_index(name)`                             | position of an entry                             |
 | `argv_zero()`                                 | `argv[0]` as recorded by the last `pre_parse`    |
+| `ls_options()`                                | all registered `-x` / `--name` spellings         |
 
 `ap_result` — `success`, `unparsed`, `positional_too_few_args`,
 `option_too_few_values`, `option_too_many_values`, `flag_too_many_repetition`,

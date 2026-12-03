@@ -21,6 +21,7 @@
 - [5. 预处理](#5-预处理)
   - [5.1 词元样式](#51-词元样式)
   - [5.2 重新审视词元](#52-重新审视词元)
+  - [5.3 直接添加词元](#53-直接添加词元)
 - [6. 求值](#6-求值)
   - [6.1 顺序、分组与消耗](#61-顺序分组与消耗)
   - [6.2 选项](#62-选项)
@@ -304,6 +305,24 @@ app.evaluate();
 - 看起来像选项的选项值也是 `simple` 词元，遵循同样的规则；请在 `evaluate()` 之前、
   值尚未绑定时调用 `reparse()`。
 
+### 5.3 直接添加词元
+
+```cpp
+void add_token(const std::vector<std::string> &tokens);
+```
+
+`add_token()` 把每个字符串作为 `simple` 词元追加到当前词元池，原始拼写与词元文本
+都使用该字符串。它不会拆分字符串，不会清空词元池，也不会重建名称登记表。
+
+- 应在 `pre_parse(...)` 之后调用：该调用会替换整个词元池，之前添加的词元会丢失。
+- 词元按传入顺序追加到词元池末尾。
+- 追加的字面量可以立即作为位置参数或选项值使用。若要让追加的词作为选项或标志
+  生效，请在 `add_token()` 之后调用 [`reparse()`](#52-重新审视词元)；`reparse()`
+  会重新审视所有 `simple` 词元（包括新增的），把 `-v` 或 `--verbose` 变成
+  `single_dash` / `double_dash` 词元。
+- `add_token()` 不会创建 `argv[0]` 标记。没有先调用 `pre_parse()` 时，第一个追加
+  的词元只是普通的 `simple` 词元。
+
 ## 6. 求值
 
 ### 6.1 顺序、分组与消耗
@@ -520,6 +539,7 @@ void update_entry(const ap_entry &entry);
 const ap_entry &entry(const std::string &name);
 const ap_entry &entry(std::size_t index);
 std::size_t get_index(const std::string &name);
+std::unordered_set<std::string> ls_options();
 ```
 
 - `add_entry` 默认追加。传入 `index` 会插入到该位置，后续条目后移；名称不能属于
@@ -531,6 +551,10 @@ std::size_t get_index(const std::string &name);
 - `update_entry` 按名称替换条目，连结果一起替换。名称未激活时抛异常。
 - `entry(name)` 和 `get_index(name)` 在名称未激活时抛 `std::out_of_range`。
 - `entry(index)` 没有边界检查；索引越界属于未定义行为。
+- `ls_options()` 返回所有有效条目的已登记拼写：短名称写成 `-x`，长名称写成
+  `--name`。它会先重建名称登记表，因此无需再次 `pre_parse()` 就能反映条目变化。
+  它不按分组过滤；短名称来自选项和标志，长名称来自所有有效条目。返回的
+  `std::unordered_set<std::string>` 不含重复项，遍历顺序未指定。
 - 新增、更新、删除的名称要到下一次 `pre_parse`，或调用
   [`reparse()`](#52-重新审视词元) 之后，才会被预处理器识别。
 - `ap_instance(entries)` 构造函数等价于按顺序逐个添加条目；名称冲突时抛异常。

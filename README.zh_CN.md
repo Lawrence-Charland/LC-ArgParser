@@ -346,6 +346,7 @@ const ap_entry &verbose = app.entry("verbose");
 | `update_entry(entry)` | 按名称替换已有条目 |
 | `evaluate_entry(entry)` | 直接对单个条目求值 |
 | `pre_parse(argc, argv)` / `pre_parse(tokens)` | 拆分并标记参数 |
+| `add_token(tokens)` | 把字符串作为 `simple` 词元追加到词元池 |
 | `reparse()` | 按当前条目重新审视 `simple` 词元 |
 | `evaluate(group)` / `evaluate()` | 对某个分组 / 全部有效条目求值 |
 | `reset_results()` | 清空 `content`、`repetition`、`general_result` |
@@ -354,6 +355,7 @@ const ap_entry &verbose = app.entry("verbose");
 | `entry(name)` / `entry(index)` | 访问条目 |
 | `get_index(name)` | 取得条目的位置 |
 | `argv_zero()` | 最近一次 `pre_parse` 记录的 `argv[0]` |
+| `ls_options()` | 所有已登记的 `-x` / `--name` 拼写 |
 
 
 `ap_result` —— `success`、`unparsed`、`positional_too_few_args`、 `option_too_few_values`、`option_too_many_values`、`flag_too_many_repetition`、 `flag_unexpected_values`、`invalid_arguments`。`describe(result)` 可以把其中 任意一个转换成提示文本。

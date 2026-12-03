@@ -23,6 +23,7 @@ behaves.
 - [5. Pre-parsing](#5-pre-parsing)
   - [5.1 Token styles](#51-token-styles)
   - [5.2 Re-parsing](#52-re-parsing)
+  - [5.3 Adding tokens directly](#53-adding-tokens-directly)
 - [6. Evaluation](#6-evaluation)
   - [6.1 Order, groups and consumption](#61-order-groups-and-consumption)
   - [6.2 Options](#62-options)
@@ -330,6 +331,27 @@ app.evaluate();
   the same rule. Call `reparse()` before `evaluate()`, while no value is bound
   yet.
 
+### 5.3 Adding tokens directly
+
+```cpp
+void add_token(const std::vector<std::string> &tokens);
+```
+
+`add_token()` appends each string to the current token pool as a `simple` token,
+using the same text as its pretty name and token. It does not split the strings,
+does not clear the pool and does not rebuild the name registries.
+
+- Call it after `pre_parse(...)`: that call replaces the whole pool, so tokens
+  added earlier are lost.
+- The words are appended at the end of the pool and keep their order.
+- An added literal is immediately usable as a positional or option value. To
+  make an added word work as an option or flag, call
+  [`reparse()`](#52-re-parsing) after `add_token()`; `reparse()` re-examines
+  every `simple` token, including the new ones, so `-v` or `--verbose` becomes a
+  `single_dash` / `double_dash` token.
+- `add_token()` does not create an `argv[0]` marker. Without a preceding
+  `pre_parse()`, the first added token is an ordinary `simple` token.
+
 ## 6. Evaluation
 
 ### 6.1 Order, groups and consumption
@@ -570,6 +592,7 @@ void update_entry(const ap_entry &entry);
 const ap_entry &entry(const std::string &name);
 const ap_entry &entry(std::size_t index);
 std::size_t get_index(const std::string &name);
+std::unordered_set<std::string> ls_options();
 ```
 
 - `add_entry` appends by default. Passing `index` inserts there and shifts the
@@ -587,6 +610,12 @@ std::size_t get_index(const std::string &name);
   not active.
 - `entry(index)` performs no bounds check; an out-of-range index is undefined
   behaviour.
+- `ls_options()` returns every registered spelling of the active entries: short
+  names as `-x`, long names as `--name`. It rebuilds the name registries first,
+  so it reflects entry changes without another `pre_parse()`. It is not
+  group-scoped; short names come from options and flags, while long names come
+  from every active entry. The returned `std::unordered_set<std::string>` has no
+  duplicates, and its iteration order is unspecified.
 - Added, updated and deleted names are recognized by the preparser only from
   the next `pre_parse` on, or after [`reparse()`](#52-re-parsing).
 - The `ap_instance(entries)` constructor is equivalent to adding every entry in
