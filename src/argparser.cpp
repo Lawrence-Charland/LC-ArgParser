@@ -35,10 +35,10 @@ static std::vector<std::string> separate(const std::string &values,
     if (values.empty())
         return {""};
     std::vector<std::string> result;
-    std::size_t start = 0;
+    size_t start = 0;
     while (true)
     {
-        std::size_t pos = values.find(separator, start);
+        size_t pos = values.find(separator, start);
         if (pos == std::string::npos)
         {
             result.emplace_back(values.substr(start));
@@ -52,7 +52,7 @@ static std::vector<std::string> separate(const std::string &values,
 
 static std::pair<std::string, std::string> equation(const std::string &value)
 {
-    std::size_t breakpt = value.find('=');
+    size_t breakpt = value.find('=');
     if (breakpt == std::string::npos)
         return {value, ""};
     else
@@ -186,7 +186,7 @@ void ap_instance::add_token(const std::vector<std::string> &tokens)
         args.emplace_back(ap_arg_token(token, token, ap_arg_style::simple));
 }
 
-void ap_instance::add_entry(const ap_entry &entry, std::size_t index)
+void ap_instance::add_entry(const ap_entry &entry, size_t index)
 {
     if (index == SIZE_MAX)
         index = entries.size();
@@ -201,7 +201,7 @@ void ap_instance::add_entry(const ap_entry &entry, std::size_t index)
     name_mapper.emplace(entry.name, index);
 }
 
-void ap_instance::delete_entry(std::size_t index, bool clear_storage)
+void ap_instance::delete_entry(size_t index, bool clear_storage)
 {
     if (index >= entries.size())
         throw std::runtime_error("No such index in entries.");
@@ -244,7 +244,7 @@ void ap_instance::pre_parse(const std::vector<std::string> &argv)
     // Parse the cmdline
     args.clear();
     args.emplace_back(argv[0], argv[0], ap_arg_style::argv_zero);
-    for (std::size_t i = 1; i < argv.size(); i++)
+    for (size_t i = 1; i < argv.size(); i++)
     {
         if (argv[i] == "--") // Separator
         {
@@ -264,7 +264,7 @@ void ap_instance::build_registries()
 {
     short_options.clear();
     long_options.clear();
-    for (std::size_t i = 0; i < entries.size(); i++)
+    for (size_t i = 0; i < entries.size(); i++)
     {
         auto found = name_mapper.find(entries[i].name);
         if (found == name_mapper.end()) // Inactive entry
@@ -306,7 +306,7 @@ std::vector<ap_arg_token> ap_instance::tokenize(const std::string &word) const
             // Keep still if it's not a short option
             tokens.emplace_back(word, word, ap_arg_style::simple);
         else
-            for (std::size_t i = 1; i < word.length(); i++)
+            for (size_t i = 1; i < word.length(); i++)
                 if (short_options.find(word[i]) !=
                     short_options.end()) // Merged
                 {
@@ -545,7 +545,7 @@ const ap_entry &ap_instance::entry(const std::string &name)
     return entries[name_mapper.at(name)];
 }
 
-const ap_entry &ap_instance::entry(std::size_t index)
+const ap_entry &ap_instance::entry(size_t index)
 {
     return entries[index];
 }
@@ -555,12 +555,12 @@ ap_entry &ap_instance::entry_mutable(const std::string &name)
     return entries[name_mapper.at(name)];
 }
 
-ap_entry &ap_instance::entry_mutable(std::size_t index)
+ap_entry &ap_instance::entry_mutable(size_t index)
 {
     return entries[index];
 }
 
-std::size_t ap_instance::get_index(const std::string &name)
+size_t ap_instance::get_index(const std::string &name)
 {
     return name_mapper.at(name);
 }

@@ -29,7 +29,7 @@ void trim_str(std::string &target)
 
 std::pair<std::string, std::string> get_equation(const std::string &target)
 {
-    const std::size_t pos = target.find('=');
+    const size_t pos = target.find('=');
     if (pos == std::string::npos)
         return {target, ""};
     std::pair<std::string, std::string> result = {target.substr(0, pos),
@@ -41,7 +41,7 @@ std::pair<std::string, std::string> get_equation(const std::string &target)
 std::vector<std::string> parse_braces(const std::string &script)
 {
     std::vector<std::string> result;
-    std::size_t i = 0;
+    size_t i = 0;
     while (i < script.size())
     {
         if (std::isspace(static_cast<unsigned char>(script.at(i))))
@@ -54,8 +54,8 @@ std::vector<std::string> parse_braces(const std::string &script)
             fail(where + ": expected '{' at offset " + std::to_string(i) +
                  ", found '" + script.at(i) + "'.");
 
-        const std::size_t begin = i + 1;
-        const std::size_t close = script.find('}', begin);
+        const size_t begin = i + 1;
+        const size_t close = script.find('}', begin);
         if (close == std::string::npos)
             fail(where + ": block opened at offset " + std::to_string(i) +
                  " is missing its closing '}'.");
@@ -69,10 +69,10 @@ std::vector<std::string> parse_braces(const std::string &script)
 std::vector<std::string> separate(const std::string &values, char separator)
 {
     std::vector<std::string> result;
-    std::size_t start = 0;
+    size_t start = 0;
     while (start <= values.size())
     {
-        const std::size_t pos = values.find(separator, start);
+        const size_t pos = values.find(separator, start);
         std::string member = values.substr(
             start, pos == std::string::npos ? std::string::npos : pos - start);
         trim_str(member);
@@ -90,7 +90,7 @@ std::vector<ap_entry> parse_script(const std::string &script)
     const std::vector<std::string> entries = parse_braces(script);
     std::vector<ap_entry> result;
     result.reserve(entries.size());
-    for (std::size_t index = 0; index < entries.size(); index++)
+    for (size_t index = 0; index < entries.size(); index++)
     {
         const std::string where = "entry #" + std::to_string(index);
         const std::vector<std::string> sentences =

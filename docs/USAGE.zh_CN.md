@@ -532,13 +532,13 @@ app.evaluate();
 ## 8. 条目管理
 
 ```cpp
-void add_entry(const ap_entry &entry, std::size_t index = SIZE_MAX);
-void delete_entry(std::size_t index, bool clear_storage = false);
+void add_entry(const ap_entry &entry, size_t index = SIZE_MAX);
+void delete_entry(size_t index, bool clear_storage = false);
 void update_entry(const ap_entry &entry);
 
 const ap_entry &entry(const std::string &name);
-const ap_entry &entry(std::size_t index);
-std::size_t get_index(const std::string &name);
+const ap_entry &entry(size_t index);
+size_t get_index(const std::string &name);
 std::unordered_set<std::string> ls_options();
 ```
 
