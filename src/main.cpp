@@ -1,6 +1,5 @@
-#include <iostream>
-
 #include <argparser.hpp>
+#include <iostream>
 
 using namespace argparser;
 
@@ -33,9 +32,8 @@ int main(int argc, char **argv)
         )
     });
     // clang-format on
-    cmd.pre_parse(argc, argv);
-    cmd.evaluate("extra");
-    if (!cmd.fine(false))
-        return 1;
+    auto ls_opt = cmd.ls_options("extra");
+    for (auto &opt : ls_opt)
+        std::cout << opt << ' ';
     return 0;
 }

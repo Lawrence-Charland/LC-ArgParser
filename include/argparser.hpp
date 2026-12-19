@@ -211,7 +211,8 @@ class ap_instance
     ap_entry &entry_mutable(size_t index);
     size_t get_index(const std::string &name);
     const std::string_view argv_zero();
-    std::unordered_set<std::string> ls_options();
+    std::unordered_set<std::string>
+    ls_options(const std::string &group = default_group);
 };
 
 } // namespace argparser

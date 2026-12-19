@@ -570,14 +570,18 @@ const std::string_view ap_instance::argv_zero()
     return args.begin()->token;
 }
 
-std::unordered_set<std::string> ap_instance::ls_options()
+std::unordered_set<std::string>
+ap_instance::ls_options(const std::string &group)
 {
-    build_registries();
     std::unordered_set<std::string> result;
-    for (auto &look : short_options)
-        result.insert(std::string("-") + look.first);
-    for (auto &look : long_options)
-        result.insert("--" + look);
+    for (auto &entry : entries)
+        if (entry.group.find(group) != entry.group.end())
+        {
+            for (auto &long_name : entry.long_names)
+                result.insert("--" + long_name);
+            for (auto short_name : entry.short_names)
+                result.insert(std::string("-") + short_name);
+        }
     return result;
 }
 
