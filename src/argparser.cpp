@@ -571,14 +571,19 @@ const std::string_view ap_instance::argv_zero()
 }
 
 std::unordered_set<std::string>
-ap_instance::ls_options(const std::string &group)
+ap_instance::ls_options(const std::string &group, bool with_eq)
 {
     std::unordered_set<std::string> result;
     for (auto &entry : entries)
         if (entry.group.find(group) != entry.group.end())
         {
             for (auto &long_name : entry.long_names)
-                result.insert("--" + long_name);
+            {
+                auto opt = "--" + long_name;
+                if (with_eq && entry.type == ap_type::option)
+                    opt.push_back('=');
+                result.insert(opt);
+            }
             for (auto short_name : entry.short_names)
                 result.insert(std::string("-") + short_name);
         }

@@ -212,7 +212,7 @@ class ap_instance
     size_t get_index(const std::string &name);
     const std::string_view argv_zero();
     std::unordered_set<std::string>
-    ls_options(const std::string &group = default_group);
+    ls_options(const std::string &group = default_group, bool with_eq = false);
 };
 
 } // namespace argparser
